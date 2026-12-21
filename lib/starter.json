@@ -1,0 +1,419 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "slug": "thinkpad-t14",
+    "name": "Lenovo ThinkPad T14",
+    "brand": "Lenovo",
+    "model": "ThinkPad T14 Gen 2",
+    "category": "Business laptops",
+    "kind": "Laptop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A compact business laptop suited to office work, spreadsheets and meetings. Its keyboard and wired networking make it a practical desk companion.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-1135G7",
+      "generation": "11th",
+      "ram": "16 GB",
+      "ram_type": "DDR4",
+      "storage": "512 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel Iris Xe",
+      "display": "14 in",
+      "resolution": "1920 × 1080",
+      "os": "Windows 11 Pro",
+      "ports": "USB-C, USB-A, HDMI, Ethernet",
+      "wireless": "Wi-Fi 6, Bluetooth",
+      "battery": "Rechargeable battery · configuration dependent"
+    },
+    "images": [
+      {
+        "path": "/catalogue/1.webp",
+        "alt": "Representative photograph of ThinkPad T14 Gen 2"
+      }
+    ],
+    "created_at": "2026-01-20T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "slug": "latitude-7490",
+    "name": "Dell Latitude 7490",
+    "brand": "Dell",
+    "model": "Latitude 7490",
+    "category": "Business laptops",
+    "kind": "Laptop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A portable business notebook for documents, browser-based work and video meetings.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-8350U",
+      "generation": "8th",
+      "ram": "16 GB",
+      "ram_type": "DDR4",
+      "storage": "256 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel UHD 620",
+      "display": "14 in",
+      "resolution": "1920 × 1080",
+      "os": "Windows 11 Pro",
+      "ports": "USB-C, USB-A, HDMI, Ethernet",
+      "wireless": "Wi-Fi, Bluetooth",
+      "battery": "Rechargeable battery · configuration dependent"
+    },
+    "images": [
+      {
+        "path": "/catalogue/2.webp",
+        "alt": "Representative photograph of Latitude 7490"
+      }
+    ],
+    "created_at": "2026-01-19T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "slug": "elitebook-840",
+    "name": "HP EliteBook 840",
+    "brand": "HP",
+    "model": "EliteBook 840 G8",
+    "category": "Business laptops",
+    "kind": "Laptop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A slim professional notebook for everyday business applications and mobile work.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-1135G7",
+      "generation": "11th",
+      "ram": "16 GB",
+      "ram_type": "DDR4",
+      "storage": "512 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel Iris Xe",
+      "display": "14 in",
+      "resolution": "1920 × 1080",
+      "os": "Windows 11 Pro",
+      "ports": "USB-C, USB-A, HDMI",
+      "wireless": "Wi-Fi 6, Bluetooth",
+      "battery": "Rechargeable battery · configuration dependent"
+    },
+    "images": [
+      {
+        "path": "/catalogue/3.webp",
+        "alt": "Representative photograph of EliteBook 840 G8"
+      }
+    ],
+    "created_at": "2026-01-18T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "slug": "macbook-air",
+    "name": "Apple MacBook Air",
+    "brand": "Apple",
+    "model": "MacBook Air 13-inch (2015)",
+    "category": "Premium laptops",
+    "kind": "Laptop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A lightweight notebook for writing, browsing and everyday productivity. This example represents the Intel-era Air.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-5250U",
+      "generation": "5th",
+      "ram": "8 GB",
+      "ram_type": "LPDDR3",
+      "storage": "256 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel HD 6000",
+      "display": "13.3 in",
+      "resolution": "1440 × 900",
+      "os": "macOS",
+      "ports": "Thunderbolt 2, USB-A, MagSafe 2",
+      "wireless": "Wi-Fi, Bluetooth",
+      "battery": "Rechargeable battery · configuration dependent"
+    },
+    "images": [
+      {
+        "path": "/catalogue/4.webp",
+        "alt": "Representative photograph of MacBook Air 13-inch (2015)"
+      }
+    ],
+    "created_at": "2026-01-17T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "slug": "vivobook-15",
+    "name": "ASUS VivoBook 15",
+    "brand": "ASUS",
+    "model": "VivoBook 15",
+    "category": "Student laptops",
+    "kind": "Laptop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A roomy everyday laptop for study, streaming and general office tasks.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-10210U",
+      "generation": "10th",
+      "ram": "8 GB",
+      "ram_type": "DDR4",
+      "storage": "512 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel UHD",
+      "display": "15.6 in",
+      "resolution": "1920 × 1080",
+      "os": "Windows 11",
+      "ports": "USB-C, USB-A, HDMI",
+      "wireless": "Wi-Fi, Bluetooth",
+      "battery": "Rechargeable battery · configuration dependent"
+    },
+    "images": [
+      {
+        "path": "/catalogue/5.webp",
+        "alt": "Representative photograph of VivoBook 15"
+      }
+    ],
+    "created_at": "2026-01-16T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "slug": "lenovo-legion-y7000p",
+    "name": "Lenovo Legion Gaming Laptop",
+    "brand": "Lenovo",
+    "model": "Legion Y7000P",
+    "category": "Gaming computers",
+    "kind": "Laptop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A performance-focused laptop for gaming and GPU-assisted creative work.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i7-12700H",
+      "generation": "12th",
+      "ram": "16 GB",
+      "ram_type": "DDR5",
+      "storage": "512 GB",
+      "storage_type": "SSD",
+      "graphics": "NVIDIA GeForce RTX 3060",
+      "display": "15.6 in",
+      "resolution": "1920 × 1080",
+      "os": "Windows 11",
+      "ports": "USB-C, USB-A, HDMI, Ethernet",
+      "wireless": "Wi-Fi 6, Bluetooth",
+      "battery": "Rechargeable battery · configuration dependent"
+    },
+    "images": [
+      {
+        "path": "/catalogue/6.webp",
+        "alt": "Representative photograph of Legion Y7000P"
+      }
+    ],
+    "created_at": "2026-01-15T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "slug": "optiplex-990",
+    "name": "Dell OptiPlex Desktop",
+    "brand": "Dell",
+    "model": "OptiPlex 990 SFF",
+    "category": "Desktop computers",
+    "kind": "Desktop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A compact desktop example for basic office tasks and fixed workspaces. The photographed model is an older generation.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-2400",
+      "generation": "2nd",
+      "ram": "8 GB",
+      "ram_type": "DDR3",
+      "storage": "256 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel HD 2000",
+      "display": "Not applicable",
+      "resolution": "Not applicable",
+      "os": "Windows 10",
+      "ports": "USB-A, DisplayPort, VGA, Ethernet",
+      "wireless": "Ethernet"
+    },
+    "images": [
+      {
+        "path": "/catalogue/7.webp",
+        "alt": "Representative photograph of OptiPlex 990 SFF"
+      }
+    ],
+    "created_at": "2026-01-14T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "slug": "prodesk-600",
+    "name": "HP ProDesk Desktop",
+    "brand": "HP",
+    "model": "ProDesk 600 G1 Tower",
+    "category": "Desktop computers",
+    "kind": "Desktop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A tower desktop example with room for peripherals and internal expansion.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-4570",
+      "generation": "4th",
+      "ram": "8 GB",
+      "ram_type": "DDR3",
+      "storage": "256 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel HD 4600",
+      "display": "Not applicable",
+      "resolution": "Not applicable",
+      "os": "Windows 10",
+      "ports": "USB-A, DisplayPort, VGA, Ethernet",
+      "wireless": "Ethernet"
+    },
+    "images": [
+      {
+        "path": "/catalogue/8.webp",
+        "alt": "Representative photograph of ProDesk 600 G1 Tower"
+      }
+    ],
+    "created_at": "2026-01-13T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "slug": "precision-3620",
+    "name": "Dell Precision Workstation",
+    "brand": "Dell",
+    "model": "Precision 3620",
+    "category": "Workstations",
+    "kind": "Desktop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "A workstation example for CAD, 3D workflows and demanding professional applications.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Xeon E3-1245 v5",
+      "generation": "6th",
+      "ram": "32 GB",
+      "ram_type": "DDR4",
+      "storage": "512 GB",
+      "storage_type": "SSD",
+      "graphics": "NVIDIA Quadro M2000",
+      "display": "Not applicable",
+      "resolution": "Not applicable",
+      "os": "Windows 10 Pro",
+      "ports": "USB-C, USB-A, DisplayPort, Ethernet",
+      "wireless": "Ethernet"
+    },
+    "images": [
+      {
+        "path": "/catalogue/9.webp",
+        "alt": "Representative photograph of Precision 3620"
+      }
+    ],
+    "created_at": "2026-01-12T00:00:00Z"
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "slug": "ideapad-320",
+    "name": "Lenovo IdeaPad 320",
+    "brand": "Lenovo",
+    "model": "IdeaPad 320",
+    "category": "Student laptops",
+    "kind": "Laptop",
+    "condition": "Unverified",
+    "price": 0,
+    "price_confirmed": false,
+    "demo": true,
+    "stock": 0,
+    "reserved": 0,
+    "published": true,
+    "featured": true,
+    "warranty": null,
+    "description": "An everyday notebook example for coursework, browsing and basic productivity.",
+    "specs": {
+      "processor_make": "Intel",
+      "processor": "Intel Core i5-7200U",
+      "generation": "7th",
+      "ram": "8 GB",
+      "ram_type": "DDR4",
+      "storage": "256 GB",
+      "storage_type": "SSD",
+      "graphics": "Intel HD 620",
+      "display": "15.6 in",
+      "resolution": "1920 × 1080",
+      "os": "Windows 10",
+      "ports": "USB-A, HDMI, SD card reader",
+      "wireless": "Wi-Fi, Bluetooth",
+      "battery": "Rechargeable battery · configuration dependent"
+    },
+    "images": [
+      {
+        "path": "/catalogue/10.webp",
+        "alt": "Representative photograph of IdeaPad 320"
+      }
+    ],
+    "created_at": "2026-01-11T00:00:00Z"
+  }
+]

@@ -45,3 +45,9 @@ For zero upfront software cost, run Next.js on an existing machine or server wit
 ## Limitations
 
 The catalogue currently loads up to 1,000 published products for filtering. For larger inventories move filtering and pagination into SQL. Image paths are public and uploads can leave orphaned files if a subsequent save fails. Database integration tests require a configured Supabase project. Back up the database and storage independently before production use.
+
+## Starter catalogue upgrade
+
+Apply `supabase/migrations/002_starter_catalogue.sql` after the initial migration on configured projects. It adds ten explicitly marked sample entries without confirmed prices or stock. With no Supabase configuration, the same examples are read from `lib/starter.json` for preview. Managers can edit a sample, replace its images, enter verified stock and price, and clear the sample flag. Sample entries cannot be sold. Existing products are preserved by the migration.
+
+Photographs are locally hosted WebP conversions of licensed Wikimedia Commons images. Attribution and license links are at /credits. Images illustrate models and do not establish shop inventory. Some example configurations represent older hardware. Confirm operating system support and specifications before publishing real stock.

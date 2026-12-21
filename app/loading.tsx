@@ -1,0 +1,1 @@
+export default function Loading(){return <section className="shell page-section" role="status"><div className="panel stack"><span className="kicker">HD Computers</span><p>Loading page…</p><div className="loading-line"/></div></section>}

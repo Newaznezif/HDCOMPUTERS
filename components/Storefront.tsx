@@ -1,11 +1,48 @@
 import Link from "next/link";
 import {type Product,type Settings} from "@/lib/types";
 import {Cards} from "./Cards";
+import Icon,{type IconName} from "./Icon";
+
+const categories:{name:string;icon:IconName;caption:string}[]=[
+  {name:"Business laptops",icon:"business",caption:"Office & travel"},
+  {name:"Student laptops",icon:"study",caption:"Study & everyday"},
+  {name:"Gaming computers",icon:"game",caption:"Gaming & graphics"},
+  {name:"Desktop computers",icon:"desktop",caption:"At your desk"},
+  {name:"Workstations",icon:"workstation",caption:"Technical work"}
+];
 export default function Storefront({products,settings}:{products:Product[];settings:Settings}){
-const categories=[["Business laptops","1"],["Student laptops","5"],["Gaming computers","6"],["Desktop computers","7"],["Workstations","9"]];
-return <><section className="retail-hero"><div className="shell hero-layout"><div className="hero-copy"><div className="eyebrow">HD Computers · Bole, Addis Ababa</div><h1>Computers for work, study and play.</h1><p>Explore laptops, desktops and workstations at HD Computers. Compare specifications and speak with the shop about your next computer.</p><div className="hero-actions"><Link className="button" href="/catalogue">Explore Computers →</Link><Link className="button ghost" href="/contact">Contact Us</Link></div><div className="hero-location">Visit us at Helzer Tower, Bole</div></div><div className="hero-visual"><img src="/catalogue/4.webp" alt="Representative photograph of an Apple MacBook Air"/><span>Representative computer photography</span></div></div></section>
-<section className="shell retail-section"><div className="section-heading"><div className="eyebrow">Browse by use</div><h2>Find your category</h2></div><div className="category-grid">{categories.map(([name,n])=><Link className="category-tile" href={"/catalogue?category="+encodeURIComponent(name)} key={name}><img src={"/catalogue/"+n+".webp"} alt="" loading="lazy"/><span>{name} <b>↗</b></span></Link>)}</div></section>
-<section className="shell retail-section"><div className="section-heading split"><div><div className="eyebrow">Explore the range</div><h2>Featured computers</h2></div><Link className="text-link" href="/catalogue">View full catalogue →</Link></div><p className="sample-note">Starter catalogue entries are illustrative configurations. Contact the shop to confirm availability and pricing.</p><Cards items={products.filter(p=>p.featured).slice(0,6)} settings={settings}/></section>
-<section className="value-section"><div className="shell retail-section"><div className="eyebrow">Customer support</div><h2>Why HD Computers?</h2><div className="value-grid">{[["Selection guidance","Discuss computers suited to your work, study or creative needs."],["Specification support","Ask about processors, memory, storage and graphics."],["Direct inquiries","Speak with the shop about individual computers and in-person options."]].map(([h,p],i)=><div key={h}><span className="value-num">0{i+1}</span><h3>{h}</h3><p>{p}</p></div>)}</div></div></section>
-<section className="shell retail-section"><div className="visit-panel"><div><div className="eyebrow">Visit the physical shop</div><h2>{settings.name}</h2><p>{settings.address}</p></div><Link className="button" href="/location">Location & directions →</Link></div></section>
-<section className="final-cta"><div className="shell split"><div><h2>Need help choosing?</h2><p>Explore the catalogue or ask the shop about a computer.</p></div><Link className="button" href="/contact">Contact the shop</Link></div></section></>}
+  return <>
+    <section className="home-hero"><div className="shell hero-layout">
+      <div className="hero-copy">
+        <div className="kicker"><span className="kicker-line"/> HD Computers · Addis Ababa</div>
+        <h1>Find your next<br/><em>computer.</em></h1>
+        <p>Explore laptops, desktops and workstations. Find the right specifications and speak with the shop about your next computer.</p>
+        <div className="hero-actions"><Link className="button" href="/catalogue">Explore computers <Icon name="arrow"/></Link><Link className="button secondary" href="/contact">Contact us</Link></div>
+        <Link className="hero-location" href="/location"><Icon name="pin" width={17} height={17}/> Helzer Tower, Bole</Link>
+      </div>
+      <div className="hero-stage">
+        <div className="stage-top"><span>HD / COLLECTION</span><Icon name="laptop"/></div>
+        <img src="/catalogue/hero-air.webp" alt="Representative photograph of an Apple MacBook Air" fetchPriority="high"/>
+        <div className="stage-bottom"><span>Computer catalogue</span><span>Representative photography</span></div>
+      </div>
+    </div></section>
+    <section className="shell home-section">
+      <div className="section-heading"><div className="kicker">Browse by use</div><h2>Find your category</h2></div>
+      <div className="category-grid">{categories.map(({name,icon,caption})=><Link className="category-tile" href={"/catalogue?category="+encodeURIComponent(name)} key={name}>
+        <div className="category-icon"><Icon name={icon} width={25} height={25}/></div>
+        <strong>{name}</strong><span>{caption}</span><Icon className="category-arrow" name="diagonal" width={16} height={16}/>
+      </Link>)}</div>
+    </section>
+    <section className="feature-band"><div className="shell home-section">
+      <div className="section-heading split"><div><div className="kicker">Explore the range</div><h2>Featured computers</h2></div><Link className="text-link" href="/catalogue">View catalogue <Icon name="arrow"/></Link></div>
+      <p className="sample-note">Starter listings are illustrative configurations. Contact the shop to confirm availability and pricing.</p>
+      <Cards items={products.filter(p=>p.featured).slice(0,6)} settings={settings}/>
+    </div></section>
+    <section className="shell home-section">
+      <div className="section-heading"><div className="kicker">Customer support</div><h2>Here to help you choose</h2></div>
+      <div className="value-grid">{([["laptop","Selection guidance","Discuss computers suited to your work, study or creative needs."],["chip","Specification support","Ask about processors, memory, storage and graphics."],["message","Direct inquiries","Speak with the shop about individual computers and in-person options."]] as const).map(([icon,h,p])=><div key={h}><div className="category-icon"><Icon name={icon}/></div><h3>{h}</h3><p>{p}</p></div>)}</div>
+    </section>
+    <section className="shell home-section"><div className="visit-panel"><div className="visit-icon"><Icon name="pin" width={28} height={28}/></div><div><div className="kicker">Visit the physical shop</div><h2>{settings.name}</h2><p>{settings.address}</p></div><Link className="button" href="/location">Location & directions <Icon name="arrow"/></Link></div></section>
+    <section className="final-cta"><div className="shell split"><div><h2>Need help choosing?</h2><p>Ask the shop about a computer or explore the catalogue.</p></div><Link className="button" href="/contact">Contact the shop <Icon name="arrow"/></Link></div></section>
+  </>;
+}

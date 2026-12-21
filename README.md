@@ -44,4 +44,4 @@ For zero upfront software cost, run Next.js on an existing machine or server wit
 
 ## Limitations
 
-The catalogue currently loads up to 1,000 published products for filtering. For larger inventories move filtering and pagination into SQL. Sale timestamps use the recording time. Image paths are public and uploads can leave orphaned files if a subsequent save fails. Database integration tests require a configured Supabase project. Back up the database and storage independently before production use.
+The catalogue currently loads up to 1,000 published products for filtering. For larger inventories move filtering and pagination into SQL. Image paths are public and uploads can leave orphaned files if a subsequent save fails. Database integration tests require a configured Supabase project. Back up the database and storage independently before production use.

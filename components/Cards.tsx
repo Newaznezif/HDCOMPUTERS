@@ -1,0 +1,6 @@
+import Link from "next/link";
+import {type Product,money,availability} from "@/lib/types";
+import {imageUrl} from "@/lib/db";
+import {CompareButton} from "./Compare";
+export function Photo({path,alt=""}:{path?:string;alt?:string}){return <div className="photo">{path?<img src={imageUrl(path)} alt={alt} loading="lazy"/>:<div className="placeholder"><svg viewBox="0 0 100 70" fill="none" stroke="currentColor" strokeWidth="3"><rect x="17" y="8" width="66" height="45" rx="4"/><path d="M17 53 7 62h86L83 53M39 58h22"/></svg>Image not provided</div>}</div>}
+export function Cards({items}:{items:Product[]}){return items.length?<div className="grid">{items.map(p=><article className="card" key={p.id}><Link href={"/product/"+p.slug}><Photo path={p.images[0]?.path} alt={p.name}/></Link><div className="cardbody stack"><div><span className="badge">{availability(p)}</span><p className="muted">{p.brand} · {p.kind}</p><h3 className="text-xl font-semibold"><Link href={"/product/"+p.slug}>{p.name}</Link></h3></div><div className="price">{money(p.price)}</div><div className="row"><Link href={"/product/"+p.slug}>View details →</Link><CompareButton id={p.id}/></div></div></article>)}</div>:<div className="empty"><h3 className="font-semibold">No products to display</h3><p>Published inventory will appear here as the shop adds products.</p></div>}

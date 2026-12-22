@@ -9,7 +9,7 @@ Install Node.js 22 or newer and npm. Run `npm ci`, copy `.env.example` to `.env.
 ## Supabase setup
 
 1. Create a Supabase project on the Free plan. Check current quotas and terms at https://supabase.com/pricing . Free projects may pause after inactivity.
-2. In the SQL editor run `supabase/migrations/001_initial.sql` once on a fresh project. It creates tables, policies, transactional functions and the public image bucket.
+2. On a fresh project, apply the SQL migrations in filename order. On an existing project, inspect its migration history and schema first. Do not rerun the initial migration. The review-token expiry migration assigns existing links a 90-day lifetime from creation, so review its effect before applying it.
 3. In project settings copy the project URL and public anon or publishable key into `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Set `NEXT_PUBLIC_SITE_URL` to the canonical site origin, without a trailing slash. No service-role key is needed.
 4. In Authentication > Users create the first user using the dashboard with a strong password and confirm their email. Copy the user's UUID. In SQL editor run `insert into public.admins(user_id) values ('USER_UUID');` with that UUID. Repeat for authorized managers. Disable public signups in Auth settings. Admin membership is controlled through SQL, never through user metadata.
 5. Set the Auth site URL to your deployed origin. Sign in at /admin/login. Remove access by deleting the corresponding admins row. Configure contact details and verified coordinates in Business settings.
@@ -34,7 +34,9 @@ Supabase Auth sessions use HTTP cookies. Server actions check the authenticated 
 
 ## Build and verification
 
-Run `npm test`, `npm run typecheck` and `npm run build`. For integration testing, configure a separate Supabase project and verify login, RLS with anonymous credentials, product uploads, stock changes, sale concurrency and token reuse. No production credentials are included.
+Run `npm test`, `npm run test:db`, `npm run typecheck`, `npm run lint` and `npm run build`. The database test runs the migrations in an isolated local PostgreSQL runtime with simulated Supabase roles and storage tables. For integration testing, configure a separate Supabase project and verify login, RLS with anonymous credentials, product uploads, stock changes, sale concurrency and token reuse. No production credentials are included.
+
+See [Phase 3 audit](docs/phase3-audit.md) for verification limits and launch requirements. Store private review links securely and share them only with the purchaser. Configure shared gateway rate limits for review submissions and authentication before launch. Application throttling is per instance and direct RPC access can bypass it.
 
 ## Deployment
 

@@ -1,4 +1,4 @@
-import ActionForm from "@/components/ActionForm";
-import {submitReview} from "@/app/actions";
+import ReviewForm from "@/components/ReviewForm";
 export const dynamic="force-dynamic";
-export default async function Review({searchParams}:{searchParams:Promise<{token?:string}>}){const {token}=await searchParams;return <section className="shell section"><div className="panel max-w-xl stack"><h1>Verified purchase review</h1>{token&&/^[a-f0-9]{64}$/.test(token)?<ActionForm action={submitReview} submit="Submit review"><input type="hidden" name="token" value={token}/><label>Rating<select name="rating" defaultValue="5">{[5,4,3,2,1].map(n=><option key={n}>{n}</option>)}</select></label><label>Your review<textarea name="body" minLength={10} maxLength={3000} required/></label></ActionForm>:<p>A valid one-time purchase link is required. Ask the shop for your review link.</p>}</div></section>}
+export const metadata={title:"Verified purchase review",robots:{index:false,follow:false},referrer:"no-referrer" as const};
+export default async function Review({searchParams}:{searchParams:Promise<{token?:string}>}){const {token}=await searchParams;return <section className="shell section"><div className="panel max-w-xl stack"><h1>Verified purchase review</h1><ReviewForm legacyToken={token}/></div></section>}

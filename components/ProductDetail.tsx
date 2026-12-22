@@ -19,7 +19,6 @@ export default function ProductDetail({product:p,products,settings,reviews}:{pro
         <div className="detail-status"><span className="badge">{availability(p)}</span><span>Condition · {p.condition}</span></div>
         <div className="detail-price">{priceText(p)}</div>
         <p>{p.description}</p>
-        {p.demo&&<p className="sample-note">Sample configuration. Price, condition and availability require confirmation.</p>}
         <div className="spec-chips">{[p.specs.processor,p.specs.ram,p.specs.storage,p.specs.graphics].filter(Boolean).map(v=><span key={v}>{v}</span>)}</div>
         <div className="detail-actions"><a className="button" href={inquiryLink(p,settings)}><Icon name="message"/> Ask about this product</a><CompareButton id={p.id}/></div>
         <details className="share-details"><summary>Share product</summary><a href={"mailto:?subject="+encodeURIComponent(p.name)+"&body="+encodeURIComponent(siteUrl()+"/product/"+p.slug)}>Share by email</a><QR url={siteUrl()+"/product/"+p.slug}/></details>

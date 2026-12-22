@@ -35,7 +35,7 @@ export default function Storefront({products,settings}:{products:Product[];setti
     </section>
     <section className="feature-band"><div className="shell home-section">
       <div className="section-heading split"><div><div className="kicker">Explore the range</div><h2>Featured computers</h2></div><Link className="text-link" href="/catalogue">View catalogue <Icon name="arrow"/></Link></div>
-      <p className="sample-note">Starter listings are illustrative configurations. Contact the shop to confirm availability and pricing.</p>
+      <p className="sample-note">Starter listings are illustrative configurations. Condition and availability remain unverified.</p>
       <Cards items={products.filter(p=>p.featured).slice(0,6)} settings={settings}/>
     </div></section>
     <section className="shell home-section">

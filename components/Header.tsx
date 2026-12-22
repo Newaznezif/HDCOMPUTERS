@@ -3,15 +3,15 @@ import Link from "next/link";
 import {usePathname} from "next/navigation";
 import {useState} from "react";
 import Icon from "./Icon";
+import Brand from "./Brand";
 
 export default function Header({name,logo}:{name:string;logo:string|null}){
   const path=usePathname();
   const [open,setOpen]=useState(false);
   const links=[["/catalogue","Catalogue"],["/compare","Compare"],["/location","Visit us"],["/contact","Contact"]];
   return <header className="site-header">
-    <div className="utility"><div className="shell utility-inner"><span>Computer retail</span><span><Icon name="pin" width={14} height={14}/> Bole, Addis Ababa</span></div></div>
     <div className="shell header-inner">
-      <Link href="/" className="brand" onClick={()=>setOpen(false)}>{logo?<img src={logo} alt=""/>:<span className="mark">HD</span>}<span>{name}<small>COMPUTER RETAIL</small></span></Link>
+      <Brand name={name} logo={logo} onNavigate={()=>setOpen(false)}/>
       <nav className={open?"main-nav is-open":"main-nav"} aria-label="Main navigation" id="main-nav">
         {links.map(([url,title])=><Link key={url} href={url} aria-current={path===url||path.startsWith(url+"/")?"page":undefined} onClick={()=>setOpen(false)}>{title}</Link>)}
       </nav>

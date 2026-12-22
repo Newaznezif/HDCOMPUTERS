@@ -14,16 +14,17 @@ export default function Storefront({products,settings}:{products:Product[];setti
   return <>
     <section className="home-hero"><div className="shell hero-layout">
       <div className="hero-copy">
-        <div className="kicker"><span className="kicker-line"/> HD Computers · Addis Ababa</div>
-        <h1>Find your next<br/><em>computer.</em></h1>
-        <p>Explore laptops, desktops and workstations. Find the right specifications and speak with the shop about your next computer.</p>
+        <div className="kicker"><span className="kicker-line"/> Computer retail · Addis Ababa</div>
+        <h1>Computers for work, study <em>and play.</em></h1>
+        <p>Explore laptops, desktops and workstations. Compare specifications and speak with HD Computers about your next computer.</p>
         <div className="hero-actions"><Link className="button" href="/catalogue">Explore computers <Icon name="arrow"/></Link><Link className="button secondary" href="/contact">Contact us</Link></div>
-        <Link className="hero-location" href="/location"><Icon name="pin" width={17} height={17}/> Helzer Tower, Bole</Link>
+        <Link className="hero-location" href="/location"><Icon name="pin" width={17} height={17}/> Visit us at Helzer Tower, Bole <Icon name="diagonal" width={14} height={14}/></Link>
       </div>
       <div className="hero-stage">
-        <div className="stage-top"><span>HD / COLLECTION</span><Icon name="laptop"/></div>
-        <img src="/catalogue/hero-air.webp" alt="Representative photograph of an Apple MacBook Air" fetchPriority="high"/>
-        <div className="stage-bottom"><span>Computer catalogue</span><span>Representative photography</span></div>
+        <div className="stage-image"><img src="/catalogue/hero-air.webp" alt="Representative photograph of an Apple MacBook Air" fetchPriority="high"/></div>
+        <div className="stage-caption"><div><span className="kicker">Representative photography</span><strong>Apple MacBook Air</strong></div>
+          {products.some(p=>p.slug==="macbook-air")&&<Link href="/product/macbook-air" aria-label="View MacBook Air details"><Icon name="diagonal"/></Link>}
+        </div>
       </div>
     </div></section>
     <section className="shell home-section">

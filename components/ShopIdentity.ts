@@ -1,4 +1,4 @@
-import {defaults,type Settings} from "@/lib/types";
+import type {Settings} from "@/lib/types";
 export const shopContact={
   name:"HD Computers",
   address:"South Get Plaza 110, Addis Ababa, Ethiopia",
@@ -7,5 +7,5 @@ export const shopContact={
   whatsapp:"https://wa.me/251943403531"
 } as const;
 export function shopAddress(_s:Settings){return shopContact.address}
-export function shopPhone(s:Settings){return s.phone||shopContact.phone}
-export function shopWhatsapp(s:Settings){return s.whatsapp?"https://wa.me/"+s.whatsapp.replace(/\D/g,""):shopContact.whatsapp}
+export function shopPhone(_s:Settings){return shopContact.phone}
+export function shopWhatsapp(_s:Settings){return shopContact.whatsapp}

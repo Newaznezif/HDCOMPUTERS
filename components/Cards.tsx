@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {type Product,type Settings,priceText,availability,productTitle} from "@/lib/types";
-import {imageUrl,siteUrl} from "@/lib/db";
+import {imageUrl} from "@/lib/db";
 import {CompareButton} from "./Compare";
 import Icon from "./Icon";
 import {shopContact,shopWhatsapp} from "./ShopIdentity";

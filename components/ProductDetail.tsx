@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {type Product,type Settings,availability,priceText,label,specKeys,productTitle} from "@/lib/types";
 import {imageUrl,siteUrl} from "@/lib/db";
-import {Cards,inquiryLink,inquiryMessage,productSpecBadges} from "./Cards";
+import {Cards,inquiryLink,productSpecBadges} from "./Cards";
 import {CompareButton} from "./Compare";
 import Gallery from "./Gallery";
 import QR from "./QR";

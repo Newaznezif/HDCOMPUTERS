@@ -27,7 +27,7 @@ export default function ProductDetail({product:p,products,settings,reviews}:{pro
         <div className="detail-actions">
           <a className="button" href={inquiryLink(p,settings)} target="_blank" rel="noreferrer"><Icon name="message"/> WhatsApp inquiry</a>
           <a className="button secondary" href={"tel:"+shopContact.telephone}><Icon name="phone"/> Call shop</a>
-          {telegram&&/^https:\/\//.test(telegram)&&<a className="button secondary" href={telegram} target="_blank" rel="noreferrer" onClick={()=>{}}><Icon name="send"/> Telegram</a>}
+          {telegram&&/^https:\/\//.test(telegram)&&<a className="button secondary" href={telegram} target="_blank" rel="noreferrer"><Icon name="send"/> Telegram</a>}
           <CompareButton id={p.id} name={title}/>
         </div>
         <details className="share-details"><summary>Share product</summary><a href={"mailto:?subject="+encodeURIComponent(title)+"&body="+encodeURIComponent(siteUrl()+"/product/"+p.slug)}>Share by email</a><QR url={siteUrl()+"/product/"+p.slug}/></details>

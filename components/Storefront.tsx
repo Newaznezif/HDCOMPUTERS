@@ -14,17 +14,27 @@ export default function Storefront({products,settings}:{products:Product[];setti
   return <>
     <section className="home-hero"><div className="shell hero-layout">
       <div className="hero-copy">
-        <div className="kicker"><span className="kicker-line"/> Computer retail · Addis Ababa</div>
-        <h1>Computers for work, study <em>and play.</em></h1>
-        <p>Explore laptops, desktops and workstations. Compare specifications and speak with HD Computers about your next computer.</p>
-        <div className="hero-actions"><Link className="button" href="/catalogue">Explore computers <Icon name="arrow"/></Link><Link className="button secondary" href="/contact">Contact us</Link></div>
-        <Link className="hero-location" href="/location"><Icon name="pin" width={17} height={17}/> Visit us at Helzer Tower, Bole <Icon name="diagonal" width={14} height={14}/></Link>
+        <div className="kicker"><span className="kicker-line"/> Computer retail <span className="hero-kicker-divider">/</span> Addis Ababa</div>
+        <h1>The right computer.<br/><em>A smarter way forward.</em></h1>
+        <p>Discover laptops, desktops and workstations for your work, education and everyday ambitions. Compare specifications and find the right machine with HD Computers.</p>
+        <div className="hero-actions">
+          <Link className="button" href="/catalogue">Explore computers <Icon name="arrow"/></Link>
+          <Link className="button secondary" href="/contact">Talk to our team</Link>
+        </div>
+        <div className="hero-proof" aria-label="What you can do at HD Computers">
+          <span><Icon name="laptop" width={16} height={16}/> Explore computers</span>
+          <span><Icon name="sliders" width={16} height={16}/> Compare specifications</span>
+        </div>
+        <Link className="hero-location" href="/location"><Icon name="pin" width={17} height={17}/> Find our store in Addis Ababa <Icon name="diagonal" width={14} height={14}/></Link>
       </div>
       <div className="hero-stage">
-        <div className="stage-image"><img src="/catalogue/hero-air.webp" alt="Representative photograph of an Apple MacBook Air" fetchPriority="high"/></div>
-        <div className="stage-caption"><div><span className="kicker">Representative photography</span><strong>Apple MacBook Air</strong></div>
+        <div className="hero-visual-label"><span className="hero-visual-dot"/> EXPLORE THE COLLECTION</div>
+        <div className="stage-image"><img src="/catalogue/hero-air.webp" alt="Representative product photograph of an Apple MacBook Air" fetchPriority="high"/></div>
+        <div className="stage-caption">
+          <div><span className="kicker">A closer look</span><strong>Apple MacBook Air</strong><small>Representative photography · Model availability not implied</small></div>
           {products.some(p=>p.slug==="macbook-air")&&<Link href="/product/macbook-air" aria-label="View MacBook Air details"><Icon name="diagonal"/></Link>}
         </div>
+        <div className="hero-visual-index" aria-hidden="true">HD <span>COMPUTERS</span></div>
       </div>
     </div></section>
     <section className="shell home-section">

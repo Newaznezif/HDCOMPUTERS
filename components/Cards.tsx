@@ -37,7 +37,7 @@ export function Photo({path,alt=""}:{path?:string;alt?:string}){
 }
 export function Cards({items,settings}:{items:Product[];settings?:Settings}){
   return items.length?<div className="product-grid">{items.map(p=>{
-    const title=productTitle(p),verifiedCondition=!p.demo&&p.condition&&p.condition.toLowerCase()!=="unverified";
+    const title=productTitle(p),verifiedCondition=!p.demo&&p.condition&&p.condition.toLowerCase()!=="unverified",telegram=settings?.socials.telegram;
     return <article className="product-card" key={p.id}>
       <Link className="card-image-link" href={"/product/"+p.slug} aria-label={"View "+title}><Photo path={p.images[0]?.path} alt={p.images[0]?.alt||title}/></Link>
       <div className="cardbody">
@@ -46,7 +46,7 @@ export function Cards({items,settings}:{items:Product[];settings?:Settings}){
         {verifiedCondition&&<span className="condition-badge">{p.condition}</span>}
         <div className="spec-chips spec-grid">{productSpecBadges(p).map(v=><span key={v.label}><small>{v.label}</small><strong>{v.value}</strong></span>)}</div>
         <div className="card-bottom"><div><strong>{priceText(p)}</strong>{p.warranty&&<span className="trust-note"><Icon name="shield" width={13} height={13}/> Warranty: {p.warranty}</span>}</div><Link className="text-link" href={"/product/"+p.slug}>Details <Icon name="arrow" width={16} height={16}/></Link></div>
-        <div className="card-actions"><a className="text-link" href={inquiryLink(p,settings)} target="_blank" rel="noreferrer"><Icon name="message" width={17} height={17}/> WhatsApp</a><a className="text-link call-link" href={"tel:"+shopContact.telephone}><Icon name="phone" width={16} height={16}/> Call</a><CompareButton id={p.id} name={title}/></div>
+        <div className="card-actions"><a className="text-link" href={inquiryLink(p,settings)} target="_blank" rel="noreferrer"><Icon name="message" width={17} height={17}/> WhatsApp</a><a className="text-link call-link" href={"tel:"+shopContact.telephone}><Icon name="phone" width={16} height={16}/> Call</a>{telegram&&/^https:\/\//.test(telegram)&&<a className="text-link" href={telegram+(telegram.includes("?")?"&":"?")+"text="+encodeURIComponent(inquiryMessage(p))} target="_blank" rel="noreferrer"><Icon name="send" width={15} height={15}/> Telegram</a>}<CompareButton id={p.id} name={title}/></div>
       </div>
     </article>;
   })}</div>:<div className="empty"><Icon name="search" width={28} height={28}/><h3>No matching computers</h3><p>Adjust your filters or <Link href="/catalogue">view the full catalogue</Link>.</p></div>;

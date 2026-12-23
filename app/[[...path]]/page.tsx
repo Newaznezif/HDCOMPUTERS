@@ -2,7 +2,7 @@ import Link from "next/link";
 import {notFound,redirect} from "next/navigation";
 import type {Metadata} from "next";
 import {products,settings,admin,configured,imageUrl,siteUrl,db} from "@/lib/db";
-import {label,money,availability} from "@/lib/types";
+import {label,money,availability,productTitle} from "@/lib/types";
 import Storefront from "@/components/Storefront";
 import Catalogue from "@/components/Catalogue";
 import ProductDetail from "@/components/ProductDetail";
@@ -13,7 +13,7 @@ import {AdminWorkspace,AdminProducts} from "@/components/AdminWorkspace";
 import QR from "@/components/QR";
 type Props={params:Promise<{path?:string[]}>;searchParams:Promise<Record<string,string>>};
 export const dynamic="force-dynamic";
-export async function generateMetadata({params}:Props):Promise<Metadata>{const path=(await params).path||[];if(path[0]==="product"){const p=(await products()).find(x=>x.slug===path[1]);if(p)return {title:p.name,description:p.description,openGraph:{title:p.name,description:p.description,url:siteUrl()+"/product/"+p.slug,...(p.images[0]?{images:[imageUrl(p.images[0].path)]}:{})}}}return {title:path.length?label(path[0]):"Computer retail"}}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const path=(await params).path||[];if(path[0]==="product"){const p=(await products()).find(x=>x.slug===path[1]);if(p)return {title:productTitle(p),description:p.description,openGraph:{title:productTitle(p),description:p.description,url:siteUrl()+"/product/"+p.slug,...(p.images[0]?{images:[imageUrl(p.images[0].path)]}:{})}}}return {title:path.length?label(path[0]):"Computer retail"}}
 export default async function Page({params,searchParams}:Props){const path=(await params).path||[],q=await searchParams;const [ps,s]=await Promise.all([products(),settings()]);const route=path[0]||"";
 if(!route)return <Storefront products={ps} settings={s}/>;
 if(route==="catalogue")return <Catalogue products={ps} settings={s} query={q}/>;

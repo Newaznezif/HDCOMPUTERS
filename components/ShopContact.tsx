@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {type Product,type Settings,productTitle} from "@/lib/types";
-import {siteUrl} from "@/lib/db";
 import Icon from "./Icon";
 import {shopAddress,shopContact,shopPhone,shopWhatsapp} from "./ShopIdentity";
 import {inquiryMessage} from "./Cards";

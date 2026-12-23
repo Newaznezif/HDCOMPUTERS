@@ -2,14 +2,16 @@ import Link from "next/link";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
 import "./retail.css";
+import "./phase4.css";
 import type {Metadata} from "next";
 import {settings,imageUrl} from "@/lib/db";
 import {defaults} from "@/lib/types";
 import Header from "@/components/Header";
 import Brand from "@/components/Brand";
 import {CompareTray} from "@/components/Compare";
+import {shopAddress,shopPhone} from "@/components/ShopIdentity";
 
-export const metadata:Metadata={title:{default:"HD Computers | Addis Ababa",template:"%s | HD Computers"},description:"Explore computers and specifications at HD Computers in Bole, Addis Ababa."};
+export const metadata:Metadata={title:{default:"HD Computers | Addis Ababa",template:"%s | HD Computers"},description:"Explore computers and specifications at HD Computers in Addis Ababa."};
 export default async function Layout({children}:{children:React.ReactNode}){
   let s=defaults;
   try{s=await settings()}catch{}
@@ -20,10 +22,11 @@ export default async function Layout({children}:{children:React.ReactNode}){
     <main id="main">{children}</main>
     <CompareTray/>
     <footer className="site-footer"><div className="shell footer-grid">
-      <div><Brand name={s.name} logo={logo}/><p>{s.address}</p></div>
+      <div><Brand name={s.name} logo={logo}/><p>{shopAddress(s)}</p><a href={"tel:"+shopPhone(s).replace(/[^+\d]/g,"")}>{shopPhone(s)}</a></div>
       <div><strong>Explore</strong><Link href="/catalogue">Computer catalogue</Link><Link href="/compare">Compare computers</Link></div>
       <div><strong>Visit & contact</strong><Link href="/location">Location & directions</Link><Link href="/contact">Contact the shop</Link></div>
       <div><strong>Information</strong><Link href="/credits">Photo credits</Link><Link href="/admin">Manager access</Link></div>
     </div></footer>
   </body></html>;
 }
+

@@ -3,6 +3,7 @@ import {type Product,type Settings,specKeys,label,filterProducts} from "@/lib/ty
 import {Cards} from "./Cards";
 import Icon from "./Icon";
 import FilterPanel from "./FilterPanel";
+import SortSelect from "./SortSelect";
 
 export default function Catalogue({products,settings,query:q}:{products:Product[];settings:Settings;query:Record<string,string>}){
   const keys=["brand","category","kind","condition",...specKeys.filter(k=>["processor_make","processor","generation","ram","storage","storage_type","graphics","display"].includes(k))];
@@ -16,8 +17,8 @@ export default function Catalogue({products,settings,query:q}:{products:Product[
     <div className="page-heading"><div className="kicker">Computer collection</div><h1>Computer catalogue</h1><p>Browse the collection and compare specifications.</p></div>
     <form className="catalogue-layout" id="search">
       <div className="catalogue-toolbar">
-        <div className="search-field"><Icon name="search"/><input name="q" aria-label="Search computers by brand, model or processor" placeholder="Search brand, model or processor" defaultValue={q.q||""}/><button>Search</button></div>
-        <label className="sort-field">Sort by<select name="sort" defaultValue={q.sort||"new"}><option value="new">Newest</option><option value="name">Name</option><option value="price-low">Price low to high</option><option value="price-high">Price high to low</option></select></label>
+        <div className="search-field"><Icon name="search"/><input name="q" aria-label="Search computers by brand, model or processor" placeholder="Search computers" defaultValue={q.q||""}/><button>Search</button></div>
+        <SortSelect value={q.sort||"new"}/>
       </div>
       <FilterPanel active={active.length}>
         {["category","brand"].filter(k=>values(k).length).map(select)}

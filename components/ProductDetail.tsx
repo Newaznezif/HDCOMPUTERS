@@ -16,11 +16,11 @@ export default function ProductDetail({product:p,products,settings,reviews}:{pro
       <Gallery name={p.name} images={p.images.map(i=>({src:imageUrl(i.path),alt:i.alt}))}/>
       <div className="detail-summary">
         <div className="kicker">{p.brand} · {p.category}</div><h1>{p.name}</h1><p className="model">{p.model}</p>
-        <div className="detail-status"><span className="badge">{availability(p)}</span><span>Condition · {p.condition}</span></div>
+        <div className="detail-status"><span className="badge">{availability(p)}</span><span>Condition · {p.condition}</span>{p.warranty&&<span>Warranty · {p.warranty}</span>}</div>
         <div className="detail-price">{priceText(p)}</div>
         <p>{p.description}</p>
         <div className="spec-chips">{[p.specs.processor,p.specs.ram,p.specs.storage,p.specs.graphics].filter(Boolean).map(v=><span key={v}>{v}</span>)}</div>
-        <div className="detail-actions"><a className="button" href={inquiryLink(p,settings)}><Icon name="message"/> Ask about this product</a><CompareButton id={p.id}/></div>
+        <div className="detail-actions"><a className="button" href={inquiryLink(p,settings)}><Icon name="message"/> WhatsApp inquiry</a><CompareButton id={p.id} name={p.name}/></div>
         <details className="share-details"><summary>Share product</summary><a href={"mailto:?subject="+encodeURIComponent(p.name)+"&body="+encodeURIComponent(siteUrl()+"/product/"+p.slug)}>Share by email</a><QR url={siteUrl()+"/product/"+p.slug}/></details>
       </div>
     </div>

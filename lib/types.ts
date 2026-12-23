@@ -1,9 +1,14 @@
 export type Product = {id:string; slug:string; name:string; brand:string; model:string; category:string; kind:string; condition:string; price:number; demo?:boolean; price_confirmed?:boolean; stock:number; reserved:number; published:boolean; featured:boolean; warranty:string|null; description:string; specs:Record<string,string>; images:{path:string; alt:string}[]; created_at:string};
 export type Settings = {name:string; address:string; logo:string|null; phone:string|null; whatsapp:string|null; email:string|null; hours:string|null; about:string|null; latitude:number|null; longitude:number|null; photos:string[]; socials:Record<string,string>};
-export const defaults:Settings={name:"HD Computers",address:"XQXP+M8J, Helzer Tower, Bole, Addis Ababa, Ethiopia",logo:null,phone:null,whatsapp:null,email:null,hours:null,about:null,latitude:null,longitude:null,photos:[],socials:{}};
+export const defaults:Settings={name:"HD Computers",address:"South Get Plaza 110, Addis Ababa, Ethiopia",logo:null,phone:null,whatsapp:null,email:null,hours:"Mon–Sat, 8:30 AM – 6:30 PM",about:null,latitude:null,longitude:null,photos:[],socials:{}};
 export const specKeys=["processor_make","processor","generation","speed","ram","ram_type","storage","storage_type","graphics","display","resolution","display_type","battery","os","keyboard","ports","wireless","weight"];
 export const label=(s:string)=>s.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
 export const money=(n:number)=>new Intl.NumberFormat("en-ET",{maximumFractionDigits:2}).format(n)+" ETB";
 export const priceText=(p:Pick<Product,"price"|"price_confirmed">)=>p.price_confirmed===false?"Contact for price":money(p.price);
-export const availability=(p:Pick<Product,"stock"|"reserved"|"demo">)=>p.demo?"Sample catalogue":p.stock>p.reserved?"Available":p.reserved>0?"Reserved":"Out of stock";
+export function productTitle(p:Pick<Product,"name"|"brand"|"model">){
+  const model=p.model?.trim();if(!model)return p.name;
+  const full=model.toLowerCase().startsWith(p.brand.toLowerCase())?model:`${p.brand} ${model}`;
+  return full.length>p.name.trim().length?p.name.toLowerCase().includes(model.toLowerCase())?p.name:full:p.name;
+}
+export const availability=(p:Pick<Product,"stock"|"reserved"|"demo">)=>p.demo?"Ask for availability":p.stock>p.reserved?"In stock":p.reserved>0?"Reserved":"Out of stock";
 export function filterProducts(items:Product[], q:Record<string,string>){return items.filter(p=>{if(!p.published)return false; if(q.q&&!([p.name,p.brand,p.model,p.category,...Object.values(p.specs)].join(" ").toLowerCase().includes(q.q.toLowerCase())))return false; for(const k of ["brand","category","kind","condition"])if(q[k]&&String(p[k as keyof Product]).toLowerCase()!==q[k].toLowerCase())return false; for(const k of specKeys)if(q[k]&&p.specs[k]!==q[k])return false; if((q.min||q.max)&&p.price_confirmed===false)return false; if(q.min&&p.price<Number(q.min)||q.max&&p.price>Number(q.max))return false; return !q.availability||availability(p)===q.availability;}).sort((a,b)=>q.sort==="name"?a.name.localeCompare(b.name):q.sort==="price-low"||q.sort==="price-high"?(Number(a.price_confirmed===false)-Number(b.price_confirmed===false))||(q.sort==="price-low"?a.price-b.price:b.price-a.price):b.created_at.localeCompare(a.created_at));}

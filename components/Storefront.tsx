@@ -38,6 +38,11 @@ export default function Storefront({products,settings}:{products:Product[];setti
         <div className="lineup-footer"><span>HD COMPUTERS</span><span>WORK · LEARN · PLAY</span></div>
       </div>
     </div></section>
+    <section className="home-proofbar" aria-label="Shop with HD Computers"><div className="shell home-proofbar-inner">
+      <div className="home-proof-item"><span className="home-proof-icon"><Icon name="search" width={19} height={19}/></span><span>Explore the range<small>Find a computer for your needs</small></span></div>
+      <div className="home-proof-item"><span className="home-proof-icon"><Icon name="compare" width={19} height={19}/></span><span>Compare specifications<small>Check the details side by side</small></span></div>
+      <div className="home-proof-item"><span className="home-proof-icon"><Icon name="message" width={19} height={19}/></span><span>Talk to the shop<small>Ask about price and availability</small></span></div>
+    </div></section>
     <section className="shell home-section">
       <div className="section-heading"><div className="kicker">Browse by use</div><h2>Find your category</h2></div>
       <div className="category-grid">{categories.map(({name,icon,caption})=><Link className="category-tile" href={"/catalogue?category="+encodeURIComponent(name)} key={name}>

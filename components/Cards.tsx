@@ -13,7 +13,7 @@ export function inquiryLink(p:Product,s?:Settings){
   const whatsapp=s?shopWhatsapp(s):shopContact.whatsapp;
   return whatsapp+"?text="+encodeURIComponent(message);
 }
-function displaySpec(p:Product){
+export function productSpecBadges(p:Product){
   const processor=p.specs.processor||"Not specified";
   const generation=p.specs.generation;
   const cpu= generation&&!processor.toLowerCase().includes(generation.toLowerCase())?`${processor} · ${generation} Gen`:processor;
@@ -44,7 +44,7 @@ export function Cards({items,settings}:{items:Product[];settings?:Settings}){
         <div className="card-top"><span className="kicker">{p.brand}</span><span className="badge">{availability(p)}</span></div>
         <h3><Link href={"/product/"+p.slug}>{title}</Link></h3>
         {verifiedCondition&&<span className="condition-badge">{p.condition}</span>}
-        <div className="spec-chips spec-grid">{displaySpec(p).map(v=><span key={v.label}><small>{v.label}</small><strong>{v.value}</strong></span>)}</div>
+        <div className="spec-chips spec-grid">{productSpecBadges(p).map(v=><span key={v.label}><small>{v.label}</small><strong>{v.value}</strong></span>)}</div>
         <div className="card-bottom"><div><strong>{priceText(p)}</strong>{p.warranty&&<span className="trust-note"><Icon name="shield" width={13} height={13}/> Warranty: {p.warranty}</span>}</div><Link className="text-link" href={"/product/"+p.slug}>Details <Icon name="arrow" width={16} height={16}/></Link></div>
         <div className="card-actions"><a className="text-link" href={inquiryLink(p,settings)} target="_blank" rel="noreferrer"><Icon name="message" width={17} height={17}/> WhatsApp</a><a className="text-link call-link" href={"tel:"+shopContact.telephone}><Icon name="phone" width={16} height={16}/> Call</a><CompareButton id={p.id} name={title}/></div>
       </div>

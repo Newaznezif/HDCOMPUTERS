@@ -7,8 +7,8 @@ export const money=(n:number)=>new Intl.NumberFormat("en-ET",{maximumFractionDig
 export const priceText=(p:Pick<Product,"price"|"price_confirmed">)=>p.price_confirmed===false?"Contact for price":money(p.price);
 export function productTitle(p:Pick<Product,"name"|"brand"|"model">){
   const model=p.model?.trim();if(!model)return p.name;
-  const full=model.toLowerCase().startsWith(p.brand.toLowerCase())?model:`${p.brand} ${model}`;
-  return full.length>p.name.trim().length?p.name.toLowerCase().includes(model.toLowerCase())?p.name:full:p.name;
+  if(p.name.toLowerCase().includes(model.toLowerCase()))return p.name;
+  return model.toLowerCase().startsWith(p.brand.toLowerCase())?model:`${p.brand} ${model}`;
 }
 export const availability=(p:Pick<Product,"stock"|"reserved"|"demo">)=>p.demo?"Ask for availability":p.stock>p.reserved?"In stock":p.reserved>0?"Reserved":"Out of stock";
 export function filterProducts(items:Product[], q:Record<string,string>){return items.filter(p=>{if(!p.published)return false; if(q.q&&!([p.name,p.brand,p.model,p.category,...Object.values(p.specs)].join(" ").toLowerCase().includes(q.q.toLowerCase())))return false; for(const k of ["brand","category","kind","condition"])if(q[k]&&String(p[k as keyof Product]).toLowerCase()!==q[k].toLowerCase())return false; for(const k of specKeys)if(q[k]&&p.specs[k]!==q[k])return false; if((q.min||q.max)&&p.price_confirmed===false)return false; if(q.min&&p.price<Number(q.min)||q.max&&p.price>Number(q.max))return false; return !q.availability||availability(p)===q.availability;}).sort((a,b)=>q.sort==="name"?a.name.localeCompare(b.name):q.sort==="price-low"||q.sort==="price-high"?(Number(a.price_confirmed===false)-Number(b.price_confirmed===false))||(q.sort==="price-low"?a.price-b.price:b.price-a.price):b.created_at.localeCompare(a.created_at));}

@@ -3,6 +3,7 @@ import "./globals.css";
 import "leaflet/dist/leaflet.css";
 import "./retail.css";
 import "./phase4.css";
+import "./phase5.css";
 import type {Metadata} from "next";
 import {settings,imageUrl} from "@/lib/db";
 import {defaults} from "@/lib/types";
@@ -17,7 +18,7 @@ export default async function Layout({children}:{children:React.ReactNode}){
   try{s=await settings()}catch{}
   const logo=s.logo?imageUrl(s.logo):null;
   const phone=shopPhone(s);
-  return <html lang="en"><body>
+  return <html lang="en"><head><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/></head><body>
     <a className="skip-link" href="#main">Skip to content</a>
     <Header name={s.name} logo={logo}/>
     <main id="main">{children}</main>

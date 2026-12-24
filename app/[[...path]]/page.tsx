@@ -11,6 +11,8 @@ import {Comparison} from "@/components/Compare";
 import {Login,ProductForm,SaleForm,Moderation,SettingsForm} from "@/components/Admin";
 import {AdminWorkspace,AdminProducts} from "@/components/AdminWorkspace";
 import QR from "@/components/QR";
+import {SavedList} from "@/components/SavedComputers";
+import {priceText} from "@/lib/types";
 type Props={params:Promise<{path?:string[]}>;searchParams:Promise<Record<string,string>>};
 export const dynamic="force-dynamic";
 export async function generateMetadata({params}:Props):Promise<Metadata>{const path=(await params).path||[];if(path[0]==="product"){const p=(await products()).find(x=>x.slug===path[1]);if(p)return {title:p.name,description:p.description,openGraph:{title:p.name,description:p.description,url:siteUrl()+"/product/"+p.slug,...(p.images[0]?{images:[imageUrl(p.images[0].path)]}:{})}}}return {title:path.length?label(path[0]):"Computer retail"}}
@@ -18,6 +20,7 @@ export default async function Page({params,searchParams}:Props){const path=(awai
 if(!route)return <Storefront products={ps} settings={s}/>;
 if(route==="catalogue")return <Catalogue products={ps} settings={s} query={q}/>;
 if(route==="product"){const p=ps.find(x=>x.slug===path[1]);if(!p)notFound();let reviews:Record<string,unknown>[]=[];if(configured()){const c=await db();const r=await c.from("reviews").select("id,rating,body").eq("product_id",p.id).eq("status","approved");reviews=r.data||[]}return <ProductDetail product={p} products={ps} settings={s} reviews={reviews}/>;}
+if(route==="saved")return <section className="shell page-section stack"><div className="page-heading"><div className="kicker">Your shortlist</div><h1>Saved computers</h1><p>Saved on this browser for later.</p></div><SavedList products={ps.map(p=>({id:p.id,slug:p.slug,name:p.name,model:p.model,price:priceText(p),availability:availability(p),image:p.images[0]?{src:imageUrl(p.images[0].path),alt:p.images[0].alt||p.name}:undefined,specs:[p.specs.processor,p.specs.ram,p.specs.storage].filter(Boolean)}))}/></section>;
 if(route==="compare")return <section className="shell page-section stack"><div className="page-heading"><div className="kicker">Computer selection</div><h1>Compare computers</h1><p>Review specifications side by side to find your fit.</p></div><Comparison products={ps}/></section>;
 if(route==="contact"||route==="location")return <ShopContact settings={s} products={ps} product={q.product} location={route==="location"}/>;
 if(route==="admin"){if(path[1]==="login")return <section className="shell section"><Login/></section>;try{await admin()}catch{redirect("/admin/login")}const c=await admin();const section=path[1]||"overview";const all=await products(true);let body:React.ReactNode;

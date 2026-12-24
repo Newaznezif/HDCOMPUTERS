@@ -10,7 +10,7 @@ export default function Header({name,logo}:{name:string;logo:string|null}){
   const [open,setOpen]=useState(false);
   const toggle=useRef<HTMLButtonElement>(null);
   useEffect(()=>{if(!open)return;const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);toggle.current?.focus()}};window.addEventListener("keydown",onKey);return()=>window.removeEventListener("keydown",onKey)},[open]);
-  const links=[["/catalogue","Catalogue"],["/compare","Compare"],["/location","Visit us"],["/contact","Contact"]];
+  const links=[["/catalogue","Catalogue"],["/compare","Compare"],["/saved","Saved"],["/location","Visit us"],["/contact","Contact"]];
   return <header className="site-header">
     <div className="shell header-inner">
       <Brand name={name} logo={logo} onNavigate={()=>setOpen(false)}/>

@@ -33,7 +33,7 @@ export default function Catalogue({products,settings,query:q}:{products:Product[
       <div className="catalogue-results">
         <div className="results-heading"><h2>Computers</h2><span role="status">{found.length} {found.length===1?"result":"results"}</span></div>
         {!!active.length&&<div className="active-filters">{active.map(([k,v])=><Link key={k} href={remove(k)} aria-label={`Remove ${label(k)} filter: ${v}`}>{v} ×</Link>)}</div>}
-        <Cards items={found} settings={settings}/>
+        {products.length===0?<div className="empty"><h3>No computers listed yet</h3><p>Contact the shop for current availability. <Link href="/contact">Contact HD Computers</Link></p></div>:<Cards items={found} settings={settings}/>}
       </div>
     </form>
   </section>;

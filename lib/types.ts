@@ -1,6 +1,6 @@
 export type Product = {id:string; slug:string; name:string; brand:string; model:string; category:string; kind:string; condition:string; price:number; demo?:boolean; price_confirmed?:boolean; stock:number; reserved:number; published:boolean; featured:boolean; warranty:string|null; description:string; specs:Record<string,string>; images:{path:string; alt:string}[]; created_at:string};
 export type Settings = {name:string; address:string; logo:string|null; phone:string|null; whatsapp:string|null; email:string|null; hours:string|null; about:string|null; latitude:number|null; longitude:number|null; photos:string[]; socials:Record<string,string>};
-export const defaults:Settings={name:"HD Computers",address:"South Get Plaza 110, Addis Ababa, Ethiopia",logo:null,phone:null,whatsapp:null,email:null,hours:"Mon–Sat, 8:30 AM – 6:30 PM",about:null,latitude:null,longitude:null,photos:[],socials:{}};
+export const defaults:Settings={name:"HD Computers",address:"South Get Plaza 110, Addis Ababa, Ethiopia",logo:null,phone:"+251 94 340 3531",whatsapp:"251943403531",email:null,hours:null,about:null,latitude:null,longitude:null,photos:[],socials:{}};
 export const specKeys=["processor_make","processor","generation","speed","ram","ram_type","storage","storage_type","graphics","display","resolution","display_type","battery","os","keyboard","ports","wireless","weight"];
 export const label=(s:string)=>s.replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
 export const money=(n:number)=>new Intl.NumberFormat("en-ET",{maximumFractionDigits:2}).format(n)+" ETB";

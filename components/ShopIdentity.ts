@@ -6,6 +6,6 @@ export const shopContact={
   telephone:"+251943403531",
   whatsapp:"https://wa.me/251943403531"
 } as const;
-export function shopAddress(_s:Settings){return shopContact.address}
-export function shopPhone(_s:Settings){return shopContact.phone}
-export function shopWhatsapp(_s:Settings){return shopContact.whatsapp}
+export function shopAddress(s:Settings){return s.address||shopContact.address}
+export function shopPhone(s:Settings){return s.phone||shopContact.phone}
+export function shopWhatsapp(s:Settings){return s.whatsapp?"https://wa.me/"+s.whatsapp.replace(/\D/g,""):shopContact.whatsapp}

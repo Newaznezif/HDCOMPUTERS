@@ -32,7 +32,7 @@ export default function ShopContact({settings:s,products,product,location}:{sett
       </div>
       <div className="visit-map-wrap"><div className="visit-map-heading"><div><div className="kicker">Find us</div><h2>South Get Plaza 110</h2></div><span>Addis Ababa, Ethiopia</span></div>
         <iframe className="visit-map" src={mapEmbed} title="Map showing HD Computers at South Get Plaza 110, Addis Ababa" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
-        <p className="map-caption">Map results use the shop's written address. Use the directions link to confirm the exact entrance and floor before travelling.</p>
+        <p className="map-caption">Map results use the shop&apos;s written address. Use the directions link to confirm the exact entrance and floor before travelling.</p>
       </div>
     </div>
   </section>;
